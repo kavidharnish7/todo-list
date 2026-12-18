@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>To-Do List</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <div>
+        <h1>To-Do List</h1>
+        <p class="subtitle" id="date-label"></p>
+      </div>
+      <button type="button" id="theme-toggle" class="icon-btn" aria-label="Toggle dark mode" title="Toggle theme">
+        🌙
+      </button>
+    </header>
+
+    <div class="progress-wrap">
+      <div class="progress-top">
+        <span id="progress-text">0% completed</span>
+        <span id="task-count">0 tasks left</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+    </div>
+
+    <form id="todo-form">
+      <input
+        type="text"
+        id="todo-input"
+        placeholder="What needs to be done?"
+        autocomplete="off"
+        required
+      />
+      <select id="priority-select" aria-label="Task priority">
+        <option value="low">Low</option>
+        <option value="medium" selected>Med</option>
+        <option value="high">High</option>
+      </select>
+      <button type="submit" id="add-btn">Add</button>
+    </form>
+
+    <div class="filters">
+      <button type="button" class="filter-btn active" data-filter="all">All</button>
+      <button type="button" class="filter-btn" data-filter="active">Active</button>
+      <button type="button" class="filter-btn" data-filter="completed">Completed</button>
+    </div>
+
+    <ul id="todo-list"></ul>
+
+    <div id="empty-state" class="empty-state hidden">
+      <span class="empty-icon">✨</span>
+      <p id="empty-message">No tasks here yet. Add one above!</p>
+    </div>
+
+    <footer class="footer">
+      <span class="hint">Double-click a task to edit</span>
+      <button type="button" id="clear-completed">Clear completed</button>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
